@@ -1,0 +1,19 @@
+import Section, { H3, Table } from '../components/Section'
+const Persona = ({ t, p }: { t: string; p: [string, string][] }) => (
+  <article className="rounded-xl border border-brown/20 bg-white p-6"><p className="label">Persona hypothesis</p><h3 className="mt-1 text-2xl">{t}</h3>
+    <dl className="mt-4 space-y-3">{p.map(([k, v]) => <div key={k}><dt className="text-xs font-semibold uppercase tracking-wider text-terracotta-700">{k}</dt><dd className="mt-0.5 text-[15px] leading-snug">{v}</dd></div>)}</dl></article>
+)
+export default function Strategy() {
+  return (
+    <Section id="strategy" n="05" title="User needs and product strategy" stages={['Define', 'Ideate']}>
+      <p className="rounded-lg border border-terracotta-700/40 p-4 text-sm leading-snug"><strong>Provisional personas.</strong> Research-informed hypotheses, not interview findings. They are illustrative, not real people.</p>
+      <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+        <Persona t="The traditional artisan" p={[['Profile', 'Makes work by hand with skills from family or community. May own a smartphone but is unsure with unfamiliar apps and long forms.'], ['Goals', 'Reach buyers beyond the local market. Have the craft and its story recognised. Earn fairly without middlemen.'], ['Needs', 'Clear, large actions. Short step-by-step forms with plain labels. Little typing. Reassurance that mistakes can be undone.'], ['Frustrations', 'Jargon, long forms, photographing and describing products, fear of doing something wrong.'], ['Behaviours', 'Likely phone-first. Likely more comfortable in a regional language (English only in the MVP).']]} />
+        <Persona t="The handmade craft customer" p={[['Profile', 'Wants authentic, meaningful handmade pieces for home or gifting.'], ['Goals', 'Find genuine handmade work. Know who made it and where it is from.'], ['Needs', 'Filter by craft and region. See materials, story and availability. A low-pressure way to ask a question.'], ['Frustrations', 'Cannot tell handmade from mass-produced. Thin product information. A faceless seller.'], ['Behaviours', 'Browses on mobile and desktop. Saves favourites to compare before enquiring.']]} />
+      </div>
+      <div><H3>Product goals</H3><ol className="list-decimal space-y-2 pl-5 text-[17px]"><li>Let an artisan publish a product and a story with minimal effort.</li><li>Let a customer find a craft and learn who made it.</li><li>Close the loop with an enquiry the artisan can see.</li></ol></div>
+      <div><H3>Design principles</H3><Table min={560} head={['Principle', 'How it shows up in the product']} rows={[['Human-centred', 'The maker’s name, place and story sit beside every product'], ['Accessible and simple', '48px inputs, plain labels with hints, inline errors, visible focus'], ['Culturally authentic', 'Craft and region as first-class filters, warm earthy palette, thread-inspired mark'], ['Trust and transparency', 'Demo labels, “Currently unavailable” tags, a clear note that online payment is not available yet'], ['Storytelling', 'The story is a required field when adding a product']]} /></div>
+      <div><H3>MVP prioritisation</H3><Table min={640} head={['Priority', 'Features', 'Why']} rows={[['Must (core loop)', 'Browse and search, product page with story, artisan profile, enquiry form, studio profile, add product, enquiry inbox', 'It only works if an artisan can publish, a customer can find and ask, and the artisan can see it'], ['Should (built)', 'Favourites, craft, region and availability filters, price sort, availability toggle, delete, replied status', 'They improve the loop without changing it'], ['Later (not built)', 'Accounts, payments and orders, cloud image upload, real enquiry delivery, regional languages, voice input, product editing, shipping', 'Each needs a backend or more research']]} /></div>
+    </Section>
+  )
+}
